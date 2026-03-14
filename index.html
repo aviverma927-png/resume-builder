@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume & Portfolio Builder — Create Your Professional Resume</title>
+  <meta name="description" content="Build a stunning professional resume and portfolio website in minutes. Choose from multiple templates, get AI-powered suggestions, and download as PDF." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand" id="nav-brand">
+      <i data-lucide="sparkles"></i>
+      <span>ResumeAI</span>
+    </div>
+    <div class="nav-links">
+      <a href="#" id="nav-home" class="nav-link active">Home</a>
+      <a href="#" id="nav-builder" class="nav-link">Builder</a>
+      <a href="#" id="nav-templates" class="nav-link">Templates</a>
+      <a href="#" id="nav-portfolio-link" class="nav-link">Portfolio</a>
+    </div>
+    <button class="btn btn-sm btn-accent" id="nav-cta">Get Started</button>
+  </nav>
+
+  <!-- ===================== LANDING ===================== -->
+  <section id="landing" class="view active">
+    <div class="hero">
+      <div class="hero-bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+      </div>
+      <div class="hero-content animate-fade-up">
+        <span class="hero-badge"><i data-lucide="zap"></i> AI-Powered Resume Builder</span>
+        <h1>Build Your <span class="gradient-text">Dream Resume</span> in Minutes</h1>
+        <p class="hero-subtitle">Fill out a simple form in plain English. Get a professional resume, portfolio site, and AI-powered suggestions — all in one click.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" id="hero-start"><i data-lucide="rocket"></i> Start Building</button>
+          <button class="btn btn-glass btn-lg" id="hero-demo"><i data-lucide="play"></i> See Demo</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><span class="stat-num">13</span><span class="stat-label">Templates</span></div>
+          <div class="stat"><span class="stat-num">AI</span><span class="stat-label">Suggestions</span></div>
+          <div class="stat"><span class="stat-num">PDF</span><span class="stat-label">Download</span></div>
+          <div class="stat"><span class="stat-num">Free</span><span class="stat-label">Forever</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="features" id="features">
+      <h2 class="section-title">Everything You Need</h2>
+      <p class="section-subtitle">From data entry to downloadable PDF — we've got every step covered.</p>
+      <div class="features-grid">
+        <div class="feature-card animate-on-scroll">
+          <div class="feature-icon"><i data-lucide="file-text"></i></div>
+          <h3>Step-by-Step Form</h3>
+          <p>Enter your details section by section — name, education, skills, projects, and more.</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <div class="feature-icon"><i data-lucide="layout-template"></i></div>
+          <h3>Multiple Templates</h3>
+          <p>Choose from Modern, Classic, and Minimal resume designs that look stunning on paper.</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <div class="feature-icon"><i data-lucide="download"></i></div>
+          <h3>PDF Download</h3>
+          <p>Download your polished resume as a high-quality PDF ready for recruiters.</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <div class="feature-icon"><i data-lucide="globe"></i></div>
+          <h3>Portfolio Generator</h3>
+          <p>Auto-generate a personal portfolio webpage with About, Skills, Projects & Contact.</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <div class="feature-icon"><i data-lucide="brain"></i></div>
+          <h3>AI Suggestions</h3>
+          <p>Let AI enhance your descriptions with action verbs and quantifiable achievements.</p>
+        </div>
+        <div class="feature-card animate-on-scroll">
+          <div class="feature-icon"><i data-lucide="smartphone"></i></div>
+          <h3>Mobile Friendly</h3>
+          <p>Build and preview your resume on any device — phone, tablet, or desktop.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <div class="cta-card animate-on-scroll">
+        <h2>Ready to Land Your Dream Job?</h2>
+        <p>Create a professional resume in under 5 minutes — completely free.</p>
+        <button class="btn btn-primary btn-lg" id="cta-start"><i data-lucide="arrow-right"></i> Build My Resume</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FORM ===================== -->
+  <section id="form-view" class="view">
+    <div class="form-container">
+      <!-- Stepper -->
+      <div class="stepper">
+        <div class="step active" data-step="0"><span class="step-num">1</span><span class="step-label">Personal</span></div>
+        <div class="step" data-step="1"><span class="step-num">2</span><span class="step-label">Education</span></div>
+        <div class="step" data-step="2"><span class="step-num">3</span><span class="step-label">Skills</span></div>
+        <div class="step" data-step="3"><span class="step-num">4</span><span class="step-label">Projects</span></div>
+        <div class="step" data-step="4"><span class="step-num">5</span><span class="step-label">Experience</span></div>
+        <div class="step" data-step="5"><span class="step-num">6</span><span class="step-label">More</span></div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+
+      <!-- Step 0: Personal Info -->
+      <div class="form-step active" data-step="0">
+        <h2><i data-lucide="user"></i> Personal Information</h2>
+        <p class="form-hint">Let's start with the basics.</p>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" placeholder="e.g. Jane Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="jobTitle">Desired Job Title *</label>
+            <input type="text" id="jobTitle" placeholder="e.g. Full Stack Developer" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" placeholder="jane@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" placeholder="+1 (555) 123-4567" />
+          </div>
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" placeholder="San Francisco, CA" />
+          </div>
+          <div class="form-group">
+            <label for="website">Website / LinkedIn</label>
+            <input type="url" id="website" placeholder="https://linkedin.com/in/janedoe" />
+          </div>
+          <div class="form-group full-width">
+            <label for="summary">Professional Summary *</label>
+            <textarea id="summary" rows="4" placeholder="Write a brief summary about yourself, your goals, and what makes you unique..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 1: Education -->
+      <div class="form-step" data-step="1">
+        <h2><i data-lucide="graduation-cap"></i> Education</h2>
+        <p class="form-hint">Add your educational background.</p>
+        <div id="education-entries">
+          <div class="entry-card" data-index="0">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Degree *</label>
+                <input type="text" class="edu-degree" placeholder="e.g. B.S. in Computer Science" />
+              </div>
+              <div class="form-group">
+                <label>Institution *</label>
+                <input type="text" class="edu-school" placeholder="e.g. Stanford University" />
+              </div>
+              <div class="form-group">
+                <label>Year</label>
+                <input type="text" class="edu-year" placeholder="e.g. 2020 - 2024" />
+              </div>
+              <div class="form-group">
+                <label>GPA / Grade</label>
+                <input type="text" class="edu-gpa" placeholder="e.g. 3.8 / 4.0" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-add" id="add-education"><i data-lucide="plus"></i> Add Another</button>
+      </div>
+
+      <!-- Step 2: Skills -->
+      <div class="form-step" data-step="2">
+        <h2><i data-lucide="wrench"></i> Skills</h2>
+        <p class="form-hint">List your technical and soft skills.</p>
+        <div class="form-group full-width">
+          <label for="technicalSkills">Technical Skills *</label>
+          <textarea id="technicalSkills" rows="3" placeholder="e.g. JavaScript, React, Node.js, Python, SQL, AWS, Docker..."></textarea>
+          <span class="form-helper">Separate skills with commas.</span>
+        </div>
+        <div class="form-group full-width">
+          <label for="softSkills">Soft Skills</label>
+          <textarea id="softSkills" rows="3" placeholder="e.g. Leadership, Communication, Problem Solving, Team Collaboration..."></textarea>
+          <span class="form-helper">Separate skills with commas.</span>
+        </div>
+        <div class="form-group full-width">
+          <label for="languages">Languages</label>
+          <input type="text" id="languages" placeholder="e.g. English (Native), Spanish (Fluent), French (Basic)" />
+        </div>
+      </div>
+
+      <!-- Step 3: Projects -->
+      <div class="form-step" data-step="3">
+        <h2><i data-lucide="folder-open"></i> Projects</h2>
+        <p class="form-hint">Showcase your best work.</p>
+        <div id="project-entries">
+          <div class="entry-card" data-index="0">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Project Name *</label>
+                <input type="text" class="proj-name" placeholder="e.g. E-Commerce Platform" />
+              </div>
+              <div class="form-group">
+                <label>Technologies Used</label>
+                <input type="text" class="proj-tech" placeholder="e.g. React, Node.js, MongoDB" />
+              </div>
+              <div class="form-group full-width">
+                <label>Description *</label>
+                <textarea class="proj-desc" rows="3" placeholder="Describe what you built, the problem it solved, and any measurable outcomes..."></textarea>
+              </div>
+              <div class="form-group">
+                <label>Project Link</label>
+                <input type="url" class="proj-link" placeholder="https://github.com/..." />
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-add" id="add-project"><i data-lucide="plus"></i> Add Another</button>
+      </div>
+
+      <!-- Step 4: Experience -->
+      <div class="form-step" data-step="4">
+        <h2><i data-lucide="briefcase"></i> Work Experience</h2>
+        <p class="form-hint">Add your professional experience.</p>
+        <div id="experience-entries">
+          <div class="entry-card" data-index="0">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Job Title *</label>
+                <input type="text" class="exp-title" placeholder="e.g. Software Engineer" />
+              </div>
+              <div class="form-group">
+                <label>Company *</label>
+                <input type="text" class="exp-company" placeholder="e.g. Google" />
+              </div>
+              <div class="form-group">
+                <label>Duration</label>
+                <input type="text" class="exp-duration" placeholder="e.g. Jan 2022 - Present" />
+              </div>
+              <div class="form-group">
+                <label>Location</label>
+                <input type="text" class="exp-location" placeholder="e.g. Mountain View, CA" />
+              </div>
+              <div class="form-group full-width">
+                <label>Description *</label>
+                <textarea class="exp-desc" rows="4" placeholder="Describe your responsibilities, achievements, and impact. Use bullet points or plain sentences..."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-add" id="add-experience"><i data-lucide="plus"></i> Add Another</button>
+      </div>
+
+      <!-- Step 5: Certifications & Achievements -->
+      <div class="form-step" data-step="5">
+        <h2><i data-lucide="award"></i> Certifications & Achievements</h2>
+        <p class="form-hint">Add any certifications, awards, or achievements.</p>
+        <div class="form-group full-width">
+          <label for="certifications">Certifications</label>
+          <textarea id="certifications" rows="4" placeholder="e.g. AWS Certified Solutions Architect (2023)&#10;Google Professional Cloud Developer (2022)&#10;..."></textarea>
+          <span class="form-helper">One certification per line.</span>
+        </div>
+        <div class="form-group full-width">
+          <label for="achievements">Achievements & Awards</label>
+          <textarea id="achievements" rows="4" placeholder="e.g. Dean's List (2020-2024)&#10;1st Place, National Hackathon (2023)&#10;Published research paper on ML in healthcare..."></textarea>
+          <span class="form-helper">One achievement per line.</span>
+        </div>
+        <div class="form-group full-width">
+          <label for="interests">Interests / Hobbies (optional)</label>
+          <input type="text" id="interests" placeholder="e.g. Open-source contribution, Hiking, Photography" />
+        </div>
+      </div>
+
+      <!-- Form Navigation -->
+      <div class="form-nav">
+        <button class="btn btn-glass" id="form-prev" disabled><i data-lucide="arrow-left"></i> Back</button>
+        <button class="btn btn-primary" id="form-next">Next <i data-lucide="arrow-right"></i></button>
+        <button class="btn btn-accent" id="form-generate" style="display:none"><i data-lucide="sparkles"></i> Generate Resume</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PREVIEW ===================== -->
+  <section id="preview-view" class="view">
+    <div class="preview-container">
+      <div class="preview-toolbar">
+        <div class="template-selector">
+          <span class="toolbar-label">Template:</span>
+          <button class="template-btn active" data-template="modern">Modern</button>
+          <button class="template-btn" data-template="classic">Classic</button>
+          <button class="template-btn" data-template="minimal">Minimal</button>
+          <button class="template-btn" data-template="executive">Executive</button>
+          <button class="template-btn" data-template="creative">Creative</button>
+          <button class="template-btn" data-template="tech">Tech</button>
+          <button class="template-btn" data-template="elegant">Elegant</button>
+          <button class="template-btn" data-template="compact">Compact</button>
+          <button class="template-btn" data-template="bold">Bold</button>
+          <button class="template-btn" data-template="professional">Professional</button>
+          <button class="template-btn" data-template="academic">Academic</button>
+          <button class="template-btn" data-template="gradient">Gradient</button>
+          <button class="template-btn" data-template="dark">Dark</button>
+        </div>
+        <div class="preview-actions">
+          <button class="btn btn-glass" id="btn-ai-enhance"><i data-lucide="brain"></i> AI Enhance</button>
+          <button class="btn btn-glass" id="btn-edit-resume"><i data-lucide="pencil"></i> Edit</button>
+          <button class="btn btn-glass" id="btn-portfolio"><i data-lucide="globe"></i> View Portfolio</button>
+          <button class="btn btn-accent" id="btn-download"><i data-lucide="download"></i> Download PDF</button>
+        </div>
+      </div>
+
+      <!-- AI Suggestions Panel -->
+      <div class="ai-panel" id="ai-panel" style="display:none">
+        <div class="ai-panel-header">
+          <h3><i data-lucide="sparkles"></i> AI Suggestions</h3>
+          <button class="btn btn-sm btn-glass" id="ai-panel-close"><i data-lucide="x"></i></button>
+        </div>
+        <div class="ai-panel-body" id="ai-suggestions-list">
+          <!-- dynamically populated -->
+        </div>
+        <div class="ai-panel-footer">
+          <button class="btn btn-accent btn-sm" id="ai-apply-all"><i data-lucide="check-check"></i> Apply All</button>
+          <button class="btn btn-glass btn-sm" id="ai-regenerate"><i data-lucide="refresh-cw"></i> Regenerate</button>
+        </div>
+      </div>
+
+      <div class="resume-preview-wrapper">
+        <div class="resume-preview" id="resume-preview">
+          <!-- rendered resume template goes here -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PORTFOLIO ===================== -->
+  <section id="portfolio-view" class="view">
+    <div class="portfolio-container" id="portfolio-container">
+      <!-- dynamically generated portfolio -->
+    </div>
+    <div class="portfolio-toolbar">
+      <button class="btn btn-glass" id="btn-back-preview"><i data-lucide="arrow-left"></i> Back to Resume</button>
+      <button class="btn btn-accent" id="btn-download-portfolio"><i data-lucide="download"></i> Download Portfolio</button>
+    </div>
+  </section>
+
+  <!-- ===================== TOAST ===================== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
